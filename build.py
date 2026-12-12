@@ -1049,6 +1049,7 @@ def food_html(food, mt_name=''):
                 if f.get('dist') else '')
         rows.append(
             f'<li class="fd"><b class="fd-name">{e(f["name"])}</b>{dist}'
+            + (' <span class="mine">🥾 나의 기록</span>' if f.get('mine') else '')
             + (f'<span class="fd-addr">{e(f["addr"])}</span>' if f.get('addr') else '')
             + (f'<div class="fd-meta">{meta}</div>' if meta else '')
             + (f'<p class="fd-note">{e(f["note"])}</p>' if f.get('note') else '')
@@ -1059,7 +1060,9 @@ def food_html(food, mt_name=''):
               f' rel="noopener">네이버지도</a></div></li>')
     if rows:
         out.append('<ul class="fd-list">' + ''.join(rows) + '</ul>')
-        out.append('<p class="fd-warn">한국관광공사에 등록된 음식점입니다. 맛집 순위가'
+        mine = ('‘나의 기록’은 직접 다녀온 곳이고, 나머지는 '
+                if any(f.get('mine') for f in food['places']) else '')
+        out.append(f'<p class="fd-warn">{mine}한국관광공사에 등록된 음식점입니다. 맛집 순위가'
                    ' 아니며, 영업시간과 휴무일은 바뀔 수 있으니 먼 길이라면 미리'
                    ' 전화해 보세요.</p>')
     return ''.join(out)
