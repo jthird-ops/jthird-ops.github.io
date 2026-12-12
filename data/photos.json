@@ -463,12 +463,13 @@
  },
  "광덕산": {
   "file": "광덕산.jpg",
-  "title": "광덕산",
-  "author": "김영호",
-  "license": "공공누리 제1유형",
-  "license_url": "https://www.kogl.or.kr/info/license.do#01",
-  "source": "https://api.visitkorea.or.kr/",
-  "provider": "한국관광공사 포토코리아"
+  "title": "광덕산 정상의 상고대",
+  "author": "사진 촬영",
+  "license": "사진 촬영",
+  "license_url": "",
+  "source": "",
+  "own": true,
+  "date": "2026-12-12"
  },
  "금오산": {
   "file": "금오산.jpg",
