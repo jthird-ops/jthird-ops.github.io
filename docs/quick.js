@@ -1,6 +1,7 @@
 (()=>{
-document.querySelectorAll('.pics').forEach(p=>{if(p.querySelector('img[src*=route3d]'))p.classList.add('keep')});
-const items=[['산행기록','log1'],['개요','about'],['코스','course'],['인증장소','cert'],['가는 길','way'],['주차','park'],['맛집','eat']]
+document.querySelectorAll('.pics').forEach(p=>{if(p.querySelector('img[src*=route3d]')||[...p.querySelectorAll('figcaption')].some(c=>/산행 ?경로|등산지도|Google Earth/.test(c.textContent)))p.classList.add('keep')});
+const first=document.querySelector('.logsec');
+const items=[['산행기록',first?first.id:'log'],['개요','about'],['코스','course'],['인증장소','cert'],['가는 길','way'],['주차','park'],['맛집','eat']]
  .filter(x=>document.getElementById(x[1]));
 const bar=document.createElement('nav');bar.className='jump';bar.setAttribute('aria-label','페이지 바로가기');
 const nav=document.querySelector('header.nav');
