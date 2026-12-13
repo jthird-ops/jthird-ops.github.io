@@ -1,24 +1,27 @@
 .reveal{opacity:1!important;transform:none!important}
-.logsec .pics:not(.keep){display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:none!important}
-.logsec .pics:not(.keep) figure{margin:0!important;width:auto!important;max-width:none!important;min-width:0}
-.logsec .pics:not(.keep) figure a{display:block;height:150px;overflow:hidden;border-radius:10px}
-.logsec .pics:not(.keep) img{width:100%!important;height:150px!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover}
-.logsec .pics:not(.keep) figcaption{display:none}
 .jump{position:fixed;z-index:40;display:flex;gap:4px;background:rgba(14,18,30,.9);box-shadow:inset 0 0 0 1px rgba(242,238,231,.14);
  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .25s}
 .jump.show{opacity:1;pointer-events:auto}
 .jump button{font:500 13px/1.2 'Noto Sans KR',sans-serif;color:rgba(242,238,231,.7);background:none;border:0;border-radius:999px;padding:9px 12px;cursor:pointer;white-space:nowrap;text-align:left}
 .jump button.on{background:#f2eee7;color:#0a0d16}
 @media(min-width:1000px){
- .jump{left:16px;top:50%;transform:translateY(-50%);flex-direction:column;width:128px;padding:8px;border-radius:20px}
- section.msec{padding-left:150px}
+ .jump{left:10px;top:50%;transform:translateY(-50%);flex-direction:column;width:96px;padding:6px;border-radius:20px}
+ section.msec{padding-left:100px}
+ section.msec .wrap{width:min(1240px,100% - 32px)}
 }
-@media(min-width:1600px){section.msec{padding-left:0}}
+@media(min-width:1600px){section.msec{padding-left:0}section.msec .wrap{width:min(1240px,100% - 96px)}}
 @media(max-width:999px){
  .jump{left:8px;right:8px;padding:5px;border-radius:999px;overflow-x:auto;scrollbar-width:none}
  .jump::-webkit-scrollbar{display:none}
  .jump button{flex:1 0 auto;text-align:center;font-size:12px;padding:9px 6px;letter-spacing:-.02em}
  .jump{gap:0}
+}
+@media(max-width:999px){
+.logsec .pics:not(.keep){display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:none!important}
+.logsec .pics:not(.keep) figure{margin:0!important;width:auto!important;max-width:none!important;min-width:0}
+.logsec .pics:not(.keep) figure a{display:block;height:150px;overflow:hidden;border-radius:10px}
+.logsec .pics:not(.keep) img{width:100%!important;height:150px!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover}
+.logsec .pics:not(.keep) figcaption{display:none}
 }
 @media(max-width:600px){.logsec .pics:not(.keep){grid-template-columns:repeat(3,minmax(0,1fr))}
 .logsec .pics:not(.keep) figure a,.logsec .pics:not(.keep) img{height:112px!important}}
