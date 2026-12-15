@@ -1,14 +1,14 @@
 (()=>{
 document.querySelectorAll('.pics').forEach(p=>{if(p.querySelector('img[src*=route3d]')||[...p.querySelectorAll('figcaption')].some(c=>/산행 ?경로|등산지도|Google Earth/.test(c.textContent)))p.classList.add('keep')});
 const first=document.querySelector('.logsec');
-const items=[['산행기록',first?first.id:'log'],['개요','about'],['코스','course'],['인증장소','cert'],['가는 길','way'],['주차','park'],['맛집','eat']]
+const items=[['산행기록',first?first.id:'log'],['개요','about'],['코스','course'],['인증장소','cert'],['가는 길','way'],['주차','park'],['맛집','eat'],['다른 산행기','others']]
  .filter(x=>document.getElementById(x[1]));
 const bar=document.createElement('nav');bar.className='jump';bar.setAttribute('aria-label','페이지 바로가기');
 const nav=document.querySelector('header.nav');
 const wide=()=>innerWidth>=1000;
 const offset=()=>wide()?nav.offsetHeight+28:nav.offsetHeight+bar.offsetHeight+28;
 items.forEach(([t,id])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.id=id;
- b.onclick=()=>scrollTo({top:document.getElementById(id).getBoundingClientRect().top+scrollY-offset(),behavior:'smooth'});bar.append(b)});
+ b.onclick=()=>{const el=document.getElementById(id);scrollTo({top:el.getBoundingClientRect().top+scrollY-offset(),behavior:'smooth'});let n=0;const fix=()=>{const d=el.getBoundingClientRect().top-offset();if(Math.abs(d)>6&&n++<5){scrollBy({top:d,behavior:'smooth'});setTimeout(fix,900)}};setTimeout(fix,900)};bar.append(b)});
 document.body.append(bar);
 function upd(){
  bar.style.top=wide()?'':(nav.offsetTop+nav.offsetHeight+6)+'px';
