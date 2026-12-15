@@ -6,11 +6,15 @@ const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZo
 L.control.layers({'위성':sat,'지형도':topo},null,{collapsed:false,position:'topright'}).addTo(map);
 const pal=['#ff4d6d','#3fb6ff','#ffb877','#7be26b'],lay={};
 keys.forEach((k,i)=>{lay[k]=L.polyline(D[k].pts,{color:pal[i%4],weight:4,opacity:.95}).addTo(map)});
-M.forEach(m=>L.circleMarker(m.p,{radius:m.big?6:4,color:'#fff',weight:2,fillColor:'#0a0d16',fillOpacity:1}).bindTooltip(m.n,{permanent:!!m.perm,direction:'top',className:'cm-lab',offset:[0,-6]}).addTo(map));
+const mk=M.map(m=>({m,o:L.circleMarker(m.p,{radius:m.big?6:4,color:'#fff',weight:2,fillColor:'#0a0d16',fillOpacity:1})}));
+function marks(ks){mk.forEach(({m,o})=>{const vis=!m.c||!ks||m.c.some(c=>ks.includes(c));const perm=m.c?(ks?vis:!!m.perm):!!m.perm;
+ o.unbindTooltip();if(!vis){if(map.hasLayer(o))map.removeLayer(o);return}
+ o.bindTooltip(m.n,{permanent:perm,direction:m.d||'top',className:'cm-lab',offset:m.d==='left'?[-6,0]:m.d==='right'?[6,0]:[0,m.d==='bottom'?6:-6]});if(!map.hasLayer(o))o.addTo(map)})}
+marks(null);
 const all=L.featureGroup(Object.values(lay));const fit=g=>map.fitBounds(g.getBounds(),{paddingTopLeft:[24,44],paddingBottomRight:[24,24]});fit(all);
 const note=document.getElementById('cmnote'),rows=[...document.querySelectorAll('tr.cm-row[data-c]')];
 const base=note.textContent;
-function show(ks){rows.forEach(r=>r.classList.toggle('on',!!ks&&r.dataset.c===ks.join(',')));
+function show(ks){marks(ks);rows.forEach(r=>r.classList.toggle('on',!!ks&&r.dataset.c===ks.join(',')));
  for(const q of keys){const on=!ks||ks.includes(q);lay[q].setStyle({opacity:ks?(on?1:.18):.95,weight:ks&&on?6:4});if(ks&&on)lay[q].bringToFront()}
  if(ks){fit(L.featureGroup(ks.map(q=>lay[q])));note.textContent=ks.map(q=>D[q].name).join(' · ')+' · 선 출처: '+(ks.length==1&&D[ks[0]].src?D[ks[0]].src:'나의 GPS 기록');
   const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({behavior:'smooth',block:'center'})}else{fit(all);note.textContent=base}}
