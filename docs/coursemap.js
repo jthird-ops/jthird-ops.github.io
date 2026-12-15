@@ -12,7 +12,7 @@ const note=document.getElementById('cmnote'),rows=[...document.querySelectorAll(
 const base=note.textContent;
 function show(ks){rows.forEach(r=>r.classList.toggle('on',!!ks&&r.dataset.c===ks.join(',')));
  for(const q of keys){const on=!ks||ks.includes(q);lay[q].setStyle({opacity:ks?(on?1:.18):.95,weight:ks&&on?6:4});if(ks&&on)lay[q].bringToFront()}
- if(ks){fit(L.featureGroup(ks.map(q=>lay[q])));note.textContent=ks.map(q=>D[q].name).join(' · ')+' · 선 출처: 나의 GPS 기록';
+ if(ks){fit(L.featureGroup(ks.map(q=>lay[q])));note.textContent=ks.map(q=>D[q].name).join(' · ')+' · 선 출처: '+(ks.length==1&&D[ks[0]].src?D[ks[0]].src:'나의 GPS 기록');
   const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({behavior:'smooth',block:'center'})}else{fit(all);note.textContent=base}}
 rows.forEach(r=>{const go=()=>show(r.classList.contains('on')?null:r.dataset.c.split(','));r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 })();
