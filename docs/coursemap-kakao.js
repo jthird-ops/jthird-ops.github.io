@@ -22,7 +22,12 @@ function init(){
   d.dataset.d=m.d||'top';
   return {m,d,o:new kk.CustomOverlay({position:ll(m.p),content:d,yAnchor:.5,xAnchor:.5,zIndex:5})}});
  function marks(ks){mk.forEach(({m,d,o})=>{const vis=!m.c||!ks||m.c.some(c=>ks.includes(c));const perm=m.c?(ks?vis:!!m.perm):!!m.perm;
-  if(!vis){o.setMap(null);return}d.classList.toggle('perm',perm);o.setMap(map)})}
+  d.dataset.vis=vis?1:0;if(!vis){o.setMap(null);return}d.classList.toggle('perm',true);o.setMap(map)});setTimeout(declutter,60)}
+ function declutter(){const r=[];const L=mk.filter(x=>x.d.dataset.vis!=='0'&&x.d.isConnected).sort((a,b)=>(b.m.big?1:0)-(a.m.big?1:0));
+  L.forEach(({d})=>d.classList.remove('hide'));
+  L.forEach(({d})=>{const l=d.querySelector('.kk-l').getBoundingClientRect();if(!l.width)return;
+   const hit=r.some(q=>l.left<q.right+3&&l.right>q.left-3&&l.top<q.bottom+2&&l.bottom>q.top-2);
+   if(hit)d.classList.add('hide');else r.push(l)})}
  marks(null);
  function bounds(qs){const b=new kk.LatLngBounds();qs.forEach(q=>D[q].pts.forEach(p=>b.extend(ll(p))));return b}
  const fit=qs=>map.setBounds(bounds(qs),44,24,44,24);
@@ -35,7 +40,8 @@ function init(){
    const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({behavior:'smooth',block:'center'})}else{fit(keys);note.textContent=base}}
  rows.forEach(r=>{const go=()=>show(r.classList.contains('on')?null:r.dataset.c.split(','));r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
  el.classList.add('kk');
- setTimeout(()=>{map.relayout();fit(keys)},300);
+ setTimeout(()=>{map.relayout();fit(keys);declutter()},300);
+ kk.event.addListener(map,'idle',declutter);
  done=true;
 }
 const t=setTimeout(fallback,6000);
