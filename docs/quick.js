@@ -7,6 +7,7 @@ const bar=document.createElement('nav');bar.className='jump';bar.setAttribute('a
 const nav=document.querySelector('header.nav');
 const wide=()=>innerWidth>=1000;
 const offset=()=>wide()?nav.offsetHeight+28:nav.offsetHeight+bar.offsetHeight+28;
+const h1=document.querySelector('h1');if(h1){const sm=h1.querySelector('small');const nm=(sm?h1.textContent.replace(sm.textContent,''):h1.textContent).trim();const d=document.createElement('div');d.className='jn';d.textContent=nm;if(sm){const s=document.createElement('small');s.textContent=sm.textContent;d.append(s)}bar.append(d)}
 items.forEach(([t,id])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.id=id;
  b.onclick=()=>{const el=document.getElementById(id);scrollTo({top:el.getBoundingClientRect().top+scrollY-offset(),behavior:'smooth'});let n=0;const fix=()=>{const d=el.getBoundingClientRect().top-offset();if(Math.abs(d)>6&&n++<5){scrollBy({top:d,behavior:'smooth'});setTimeout(fix,900)}};setTimeout(fix,900)};bar.append(b)});
 document.body.append(bar);
