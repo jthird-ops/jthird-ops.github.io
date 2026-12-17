@@ -32,3 +32,4 @@
 .kk-m[data-d=br] .kk-l{top:9px;left:9px;transform:none}
 .kk-m[data-d=bl] .kk-l{top:9px;left:-9px;transform:translateX(-100%)}
 .kk-m[data-d=bottom] .kk-l{top:11px;left:0;transform:translateX(-50%)}
+.kk-tc{right:auto!important;left:10px}
