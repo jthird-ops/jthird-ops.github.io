@@ -9,7 +9,11 @@ function init(){
  const ll=p=>new kk.LatLng(p[0],p[1]);
  const map=new kk.Map(el,{center:ll(M[0].p),level:6});
  map.setZoomable(false);
- map.addControl(new kk.MapTypeControl(),kk.ControlPosition.TOPRIGHT);
+ map.setMapTypeId(kk.MapTypeId.SKYVIEW);
+ const tc=document.createElement('div');tc.className='kk-tc';
+ [['위성',kk.MapTypeId.SKYVIEW],['지도',kk.MapTypeId.ROADMAP]].forEach(([t,id],i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(!i)b.className='on';
+  b.onclick=()=>{map.setMapTypeId(id);tc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};tc.append(b)});
+ el.appendChild(tc);
  map.addControl(new kk.ZoomControl(),kk.ControlPosition.RIGHT);
  const pal=['#ff4d6d','#3fb6ff','#ffb877','#7be26b','#c792ff','#ffd84d'],lay={};
  keys.forEach((k,i)=>{lay[k]=new kk.Polyline({map,path:D[k].pts.map(ll),strokeWeight:4,strokeColor:pal[i%4],strokeOpacity:.95,strokeStyle:'solid'})});

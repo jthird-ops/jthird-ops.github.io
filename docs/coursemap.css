@@ -22,3 +22,6 @@
 .kk-m[data-d=left] .kk-l{top:-10px;left:-10px;transform:translateX(-100%)}
 .kk-m[data-d=right] .kk-l{top:-10px;left:10px;transform:none}
 .kk-m:hover{z-index:20}
+.kk-tc{position:absolute;top:10px;right:10px;z-index:20;display:flex;background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.35);overflow:hidden}
+.kk-tc button{font:500 12px 'Noto Sans KR',sans-serif;border:0;background:#fff;color:#222;padding:7px 12px;cursor:pointer}
+.kk-tc button.on{background:#3b9cff;color:#fff}
