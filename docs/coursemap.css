@@ -15,7 +15,7 @@
 .ct tr.cm-row.on{box-shadow:inset 3px 0 0 #ffb877}
 .kk-m{position:relative;width:0;height:0}
 .kk-m i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#0a0d16;box-shadow:0 0 0 2px #fff;display:block}
-.kk-m.big i{left:-7px;top:-7px;width:14px;height:14px}
+.kk-m.kkb i{left:-7px;top:-7px;width:14px;height:14px}
 .kk-m .kk-l{display:none;position:absolute;left:0;top:-30px;transform:translateX(-50%);white-space:nowrap;background:rgba(14,18,30,.92);color:#f2eee7;border-radius:999px;padding:3px 9px;font:500 12px 'Noto Sans KR',sans-serif;box-shadow:0 0 0 1px rgba(242,238,231,.25);pointer-events:none}
 .kk-m.perm .kk-l,.kk-m:hover .kk-l{display:block}
 .kk-m[data-d=bottom] .kk-l{top:10px}

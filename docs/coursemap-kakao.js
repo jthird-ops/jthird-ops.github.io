@@ -18,7 +18,7 @@ function init(){
  map.addControl(new kk.ZoomControl(),kk.ControlPosition.RIGHT);
  const pal=['#ff4d6d','#3fb6ff','#ffb877','#7be26b','#c792ff','#ffd84d'],lay={};
  keys.forEach((k,i)=>{lay[k]=new kk.Polyline({map,path:D[k].pts.map(ll),strokeWeight:4,strokeColor:pal[i%4],strokeOpacity:.95,strokeStyle:'solid'})});
- const mk=M.map(m=>{const d=document.createElement('div');d.className='kk-m'+(m.big?' big':'');
+ const mk=M.map(m=>{const d=document.createElement('div');d.className='kk-m'+(m.big?' kkb':'');
   d.innerHTML='<i></i><span class="kk-l"></span>';d.querySelector('.kk-l').textContent=m.n;
   d.dataset.d=m.d||'top';
   return {m,d,o:new kk.CustomOverlay({position:ll(m.p),content:d,yAnchor:.5,xAnchor:.5,zIndex:5})}});
