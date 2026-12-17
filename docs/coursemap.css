@@ -26,3 +26,9 @@
 .kk-tc button{font:500 12px 'Noto Sans KR',sans-serif;border:0;background:#fff;color:#222;padding:7px 12px;cursor:pointer}
 .kk-tc button.on{background:#3b9cff;color:#fff}
 .kk-m.hide .kk-l{display:none}.kk-m.hide:hover .kk-l{display:block}
+[data-d=top].kk-m .kk-l{top:-30px;left:0;transform:translateX(-50%)}
+.kk-m[data-d=tr] .kk-l{top:-28px;left:9px;transform:none}
+.kk-m[data-d=tl] .kk-l{top:-28px;left:-9px;transform:translateX(-100%)}
+.kk-m[data-d=br] .kk-l{top:9px;left:9px;transform:none}
+.kk-m[data-d=bl] .kk-l{top:9px;left:-9px;transform:translateX(-100%)}
+.kk-m[data-d=bottom] .kk-l{top:11px;left:0;transform:translateX(-50%)}
