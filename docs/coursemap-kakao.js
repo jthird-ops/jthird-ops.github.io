@@ -1,10 +1,11 @@
-(()=>{const C=window.CM_DATA,el=document.getElementById('cmap');if(!C||!el)return;
+(()=>{if(window.__cmLoad)return;window.__cmLoad=1;const C=window.CM_DATA,el=document.getElementById('cmap');if(!C||!el)return;
 const KEY='54e9b5059a1d51d2de6f9616d792e284';
 let done=false;
 function ld(src,cb){const s=document.createElement('script');s.src=src;s.onload=()=>cb&&cb(true);s.onerror=()=>cb&&cb(false);document.head.appendChild(s)}
 function fallback(){if(done)return;done=true;el.innerHTML='';
  ld('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',ok=>{if(ok)ld('coursemap.js?v=6')})}
 function init(){
+ if(window.__cmInit)return;window.__cmInit=1;
  const kk=kakao.maps,D=C.lines,M=C.marks,keys=Object.keys(D);
  const ll=p=>new kk.LatLng(p[0],p[1]);
  const map=new kk.Map(el,{center:ll(M[0].p),level:6});
