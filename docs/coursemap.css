@@ -33,3 +33,5 @@
 .kk-m[data-d=bl] .kk-l{top:9px;left:-9px;transform:translateX(-100%)}
 .kk-m[data-d=bottom] .kk-l{top:11px;left:0;transform:translateX(-50%)}
 .kk-tc{right:auto!important;left:10px}
+.kk-go{position:absolute;left:10px;bottom:28px;z-index:20;background:rgba(14,18,30,.92);color:#f2eee7;text-decoration:none;font:500 12px 'Noto Sans KR',sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 0 0 1px rgba(242,238,231,.25)}
+.kk-go:hover{background:#f2eee7;color:#0a0d16}
