@@ -39,13 +39,20 @@ function init(){
    if(!ok){d.dataset.d=pref;d.classList.add('hide')}})}
  marks(null);
  function bounds(qs){const b=new kk.LatLngBounds();qs.forEach(q=>D[q].pts.forEach(p=>b.extend(ll(p))));return b}
- const fit=qs=>map.setBounds(bounds(qs),44,24,44,24);
+ const baseH=el.clientHeight||420;
+ function fit(qs,sel){
+  let hh=baseH;
+  if(sel){const la=[],lo=[];qs.forEach(q=>D[q].pts.forEach(p=>{la.push(p[0]);lo.push(p[1])}));
+   const h=(Math.max(...la)-Math.min(...la))*111000,w=Math.max(1,(Math.max(...lo)-Math.min(...lo))*88000);
+   hh=Math.round(Math.min(Math.max(baseH,el.clientWidth*(h/w)+70),Math.max(baseH,innerHeight*.78),780))}
+  if(Math.abs(el.clientHeight-hh)>2){el.style.height=hh+'px';map.relayout()}
+  map.setBounds(bounds(qs),44,24,44,24)}
  fit(keys);
  const note=document.getElementById('cmnote'),rows=[...document.querySelectorAll('tr.cm-row[data-c]')];
  const base=note.textContent;
  function show(ks){marks(ks);rows.forEach(r=>r.classList.toggle('on',!!ks&&r.dataset.c===ks.join(',')));
   keys.forEach(q=>{const on=!ks||ks.includes(q);lay[q].setOptions({strokeOpacity:ks?(on?1:.18):.95,strokeWeight:ks&&on?6:4,zIndex:on&&ks?10:1})});
-  if(ks){fit(ks);note.textContent=ks.map(q=>D[q].name).join(' · ')+' · 선 출처: '+(ks.length==1&&D[ks[0]].src?D[ks[0]].src:'나의 GPS 기록');
+  if(ks){fit(ks,true);note.textContent=ks.map(q=>D[q].name).join(' · ')+' · 선 출처: '+(ks.length==1&&D[ks[0]].src?D[ks[0]].src:'나의 GPS 기록');
    const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({behavior:'smooth',block:'center'})}else{fit(keys);note.textContent=base}}
  rows.forEach(r=>{const go=()=>show(r.classList.contains('on')?null:r.dataset.c.split(','));r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
  el.classList.add('kk');
