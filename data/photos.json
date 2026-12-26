@@ -704,12 +704,13 @@
  },
  "명지산": {
   "file": "명지산.jpg",
-  "title": "명지산군립공원",
-  "author": "한국관광공사",
-  "license": "공공누리 제3유형",
-  "license_url": "https://www.kogl.or.kr/info/license.do#03",
-  "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=127806",
-  "provider": "한국관광공사 TourAPI"
+  "title": "명지산 정상에서 본 눈 덮인 능선",
+  "author": "사진 촬영",
+  "license": "사진 촬영",
+  "license_url": "",
+  "source": "",
+  "own": true,
+  "date": "2026-12-26"
  },
  "바래봉-지리산": {
   "file": "바래봉-지리산.jpg",
