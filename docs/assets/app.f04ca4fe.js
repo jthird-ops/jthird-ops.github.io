@@ -1,4 +1,10 @@
-
+// 옛 산 페이지(/mountain/...)를 열면 같은 산의 새 페이지(canonical 주소)로 넘긴다
+(function () {
+  if (location.pathname.indexOf('/mountain/') !== 0) return;
+  var c = document.querySelector('link[rel="canonical"]');
+  var m = c && /\/((?:mt|fm)-\d{3}\.html)$/.exec(c.href);
+  if (m) location.replace('/' + m[1]);
+})();
 (function () {
   // 등산지도: 누르면 화면 가득 띄우고, 한 번 더 누르면 원본 크기로 키워 끌어서 본다
   document.querySelectorAll('.tmap').forEach(function (btn) {
