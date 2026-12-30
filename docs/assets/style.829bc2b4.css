@@ -571,3 +571,7 @@ img.app-shot{border:1px solid #dfe3e8}
 @media(max-width:760px){.app-about-grid{grid-template-columns:1fr}}
 
 .visits{margin:10px 0 0!important;font-size:12px;color:var(--sub);opacity:.9}
+
+/* 옛 산 페이지(/mountain/)는 새 페이지로 넘어가므로 그동안 옛 화면을 숨긴다. 이동이 안 되면 3초 뒤 보인다 */
+@keyframes oldpage-hide{from,to{visibility:hidden;background:#0a0d16}}
+body:has(a.brand[href="../index.html"]){animation:oldpage-hide 3s step-end 1!important}
