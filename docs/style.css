@@ -302,3 +302,7 @@ footer.slim .big{display:none}
 .cell.done .dt{color:#ff7a70}
 .cell.done::before{content:"登頂";display:grid;place-items:center;right:5px;bottom:5px;width:46%;max-width:44px;aspect-ratio:1;border-radius:50%;border:2px solid var(--seal);box-shadow:inset 0 0 0 2px rgba(224,50,43,.0),inset 0 0 0 3px rgba(224,50,43,.55);color:var(--seal);font-family:var(--serif);font-weight:700;font-size:10px;letter-spacing:-.05em;line-height:1;transform:rotate(-14deg);opacity:.92;mix-blend-mode:normal;background:transparent;z-index:0}
 @media(max-width:560px){.cell.done::before{font-size:8px;border-width:1.5px;right:4px;bottom:4px}}
+
+/* six menu links on phones */
+@media(max-width:560px){.nav a.l{font-size:11.5px;padding:8px 3px}}
+@media(max-width:379px){.nav a.l{font-size:11px;padding:8px 2px;letter-spacing:-.04em}}
