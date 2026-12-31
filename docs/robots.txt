@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://jthird-ops.github.io/sitemap.xml
-#DaumWebMasterTool:j!76085593
+#DaumWebMasterTool:d5a37953147bc68dc501c1b64f48d1e0907718afd61ab6d6c6d6665b919bff07:4ifXcm0XH92IVHgVY28gPA==
