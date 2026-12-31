@@ -22,14 +22,14 @@ $("#book").innerHTML = order.map(m=>{
     <span class="nm">${m.name}</span>${dt}</a>`;
 }).join("");
 
-/* region chips highlight one region on the board */
+/* region chips show only one region on the board */
 let focusR = "전체";
 function renderChips(){
   const all = [["전체",done.length,M.length],...REGIONS.map(r=>{ const ms=M.filter(m=>m.region===r); return [r,ms.filter(m=>m.done).length,ms.length]; })];
   $("#rchips").innerHTML = all.map(([r,d,n])=>`<button class="chip" data-r="${r}" aria-pressed="${focusR===r}">${r}<i>${d}/${n}</i></button>`).join("");
 }
 function applyFocus(){
-  document.querySelectorAll("#book .cell").forEach(c=>c.classList.toggle("dim", focusR!=="전체" && c.dataset.r!==focusR));
+  document.querySelectorAll("#book .cell").forEach(c=>{ c.style.animation="none"; c.style.display = focusR==="전체" || c.dataset.r===focusR ? "" : "none"; });
 }
 $("#rchips").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; focusR=b.dataset.r; renderChips(); applyFocus(); });
 renderChips();
